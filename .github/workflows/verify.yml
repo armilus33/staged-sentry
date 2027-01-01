@@ -1,0 +1,33 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Run regression tests
+        run: node --test
+      - name: Check staged files and exercise the hook
+        run: |
+          git config --local user.name CI
+          git config --local user.email 1+ci@users.noreply.github.com
+          chmod +x .githooks/pre-commit
+          git config --local core.hooksPath .githooks
+          git hook run pre-commit
+          node guard.mjs check

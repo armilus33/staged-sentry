@@ -8,10 +8,15 @@ Review the source and hook before enabling them. In this repository, configure y
 
 ~~~sh
 node --test
+# On Linux and macOS, grant execute permission to the reviewed hook.
+chmod +x .githooks/pre-commit
 git config --local core.hooksPath .githooks
+git hook run pre-commit
 node guard.mjs check
 node guard.mjs audit ..
 ~~~
+
+In Windows PowerShell, skip the chmod command. Stop if the hook check is skipped, reports a warning or fails. Setting core.hooksPath replaces the active hook directory for this project. Check for existing hooks first.
 
 In another reviewed project, run the CLI by absolute path and supply the repository directory after check. Run audit from a clean shell on a directory of trusted local repositories. Avoid inherited Git environment overrides. Only ordinary direct child repositories with a .git directory are included.
 

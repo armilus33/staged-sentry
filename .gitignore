@@ -1,0 +1,15 @@
+.env
+.env.*
+*.key
+*.p12
+*.pem
+*.pfx
+*.log
+*.sqlite*
+*.kdbx
+*.token
+.npmrc
+.netrc
+node_modules/
+reports/
+coverage/

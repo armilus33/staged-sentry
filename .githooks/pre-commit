@@ -1,0 +1,6 @@
+#!/usr/bin/env node
+import('../guard.mjs').then(({check})=>{
+  const result=check(process.cwd())
+  console.log(JSON.stringify(result))
+  if(result.status!=='screened') process.exitCode=1
+}).catch(()=>{process.exitCode=2})

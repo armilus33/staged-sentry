@@ -1,4 +1,6 @@
-# Portfolio Guard
+# Staged Sentry
+
+[![Verify](https://github.com/armilus33/staged-sentry/actions/workflows/verify.yml/badge.svg)](https://github.com/armilus33/staged-sentry/actions/workflows/verify.yml)
 
 Screen the full Git index before a commit. A report contains rule names and one-based entry positions instead of file contents or paths. Runs offline with Node.js 22+ and Git. No packages, API keys or listening ports required.
 

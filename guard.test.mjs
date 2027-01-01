@@ -42,7 +42,7 @@ test('scan the index even if a secret disappeared from disk',t=>{
   git('config','user.email','private'+'@example.invalid')
   assert.equal(check(dir).status,'hold')
 })
-test('empty portfolio counts zero updates',t=>{
+test('empty directory counts zero updates',t=>{
   const dir=mkdtempSync(join(tmpdir(),'empty-'))
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
   assert.equal(audit(dir).screened,0)
